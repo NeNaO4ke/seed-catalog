@@ -64,9 +64,7 @@ export default function SeedDetails({ seed, onClose, formatPrice, onTaxonomyFilt
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [images.length, isImageExpanded, onClose]);
 
-  const expandImage = () => {
-    if (window.matchMedia('(min-width: 701px)').matches) setIsImageExpanded(true);
-  };
+  const expandImage = () => setIsImageExpanded(true);
 
   const changeImage = (direction: number) => {
     setSelectedImage(current => (current + direction + images.length) % images.length);
@@ -77,11 +75,11 @@ export default function SeedDetails({ seed, onClose, formatPrice, onTaxonomyFilt
     <div className="modal-backdrop details-backdrop" onMouseDown={event => {
       if (event.target === event.currentTarget) onClose();
     }}>
-      <section className="details-modal" role="dialog" aria-modal="true" aria-labelledby="details-title">
+      <section className={`details-modal${images.length > 1 ? ' has-gallery-thumbnails' : ''}`} role="dialog" aria-modal="true" aria-labelledby="details-title">
         <button type="button" className="close-btn details-close" onClick={onClose} aria-label="Закрити перегляд">
           <X size={20}/>
         </button>
-        <div className="details-gallery">
+        <div className={`details-gallery${images.length > 1 ? ' has-thumbnails' : ''}`}>
           {images.length ? (
             <>
               <button type="button" className="details-image-trigger" onClick={expandImage} aria-label="Збільшити фото">
